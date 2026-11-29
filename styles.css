@@ -1,0 +1,131 @@
+/* 主题配色变量与基础样式 */
+:root {
+    --tp-bg: #ffffff;
+    --tp-text: #1a1a1a;
+    --tp-muted: #666666;
+    --tp-border: #e0e0e0;
+    --tp-link: #0b66c3;
+    --tp-reading-width: 65ch;
+}
+
+:root[data-theme="dark"] {
+    --tp-bg: #1a1a1a;
+    --tp-text: #e6e6e6;
+    --tp-muted: #9a9a9a;
+    --tp-border: #333333;
+    --tp-link: #6cb2ff;
+}
+
+body {
+    margin: 0;
+    background-color: var(--tp-bg);
+    color: var(--tp-text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    transition: background-color .3s ease, color .3s ease;
+}
+
+a { color: var(--tp-link); }
+
+.tp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--tp-border);
+}
+
+.tp-nav__list {
+    display: flex;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tp-nav__link { color: var(--tp-text); text-decoration: none; }
+
+.tp-theme-toggle {
+    background: none;
+    border: 1px solid var(--tp-border);
+    border-radius: 999px;
+    padding: .4rem .8rem;
+    cursor: pointer;
+    color: var(--tp-text);
+}
+
+.tp-main {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, var(--tp-reading-width)) 1fr;
+    grid-template-areas: "left content right";
+    gap: 2rem;
+    align-items: start;
+    padding: 2rem 1.5rem;
+}
+
+.tp-aside--left { grid-area: left; }
+.tp-aside--right { grid-area: right; }
+
+.tp-article { grid-area: content; }
+.tp-comments { grid-area: content; }
+
+@media (max-width: 60rem) {
+    .tp-main {
+        grid-template-columns: minmax(0, var(--tp-reading-width));
+        grid-template-areas: "content";
+        justify-content: center;
+    }
+    .tp-aside {
+        display: none;
+    }
+}
+
+.tp-article__subtitle {
+    display: flex;
+    gap: 1rem;
+    color: var(--tp-muted);
+    font-size: .9rem;
+}
+
+.tp-article__tags {
+    display: flex;
+    gap: .5rem;
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tp-article__tag-link { color: var(--tp-link); text-decoration: none; }
+
+.tp-comments {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--tp-border);
+}
+
+.tp-comment-form__input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 5rem;
+    margin: .5rem 0;
+    padding: .5rem;
+    background: var(--tp-bg);
+    color: var(--tp-text);
+    border: 1px solid var(--tp-border);
+    border-radius: 6px;
+}
+
+.tp-comment-form__submit {
+    padding: .5rem 1rem;
+    background: var(--tp-link);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.tp-footer {
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--tp-muted);
+    border-top: 1px solid var(--tp-border);
+}
