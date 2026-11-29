@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- TODO：将 `……` 替换为文章真实摘要 -->
+    <meta name="description" content="TiddlyPub 博客文章：关于……的分享与讨论。">
+    <!-- TODO：将 `作者名` 替换为真实作者 -->
+    <meta name="author" content="作者名">
+    <!-- TODO：将 URL 替换为页面真实地址 -->
+    <link rel="canonical" href="https://tiddlypub.example.com/article.html">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph（社交平台分享预览） -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="TiddlyPub">
+    <meta property="og:title" content="文章标题 - TiddlyPub">
+    <!-- TODO：将 `……` 替换为文章真实摘要 -->
+    <meta property="og:description" content="TiddlyPub 博客文章：关于……的分享与讨论。">
+    <!-- TODO：将 URL 替换为页面真实地址 -->
+    <meta property="og:url" content="https://tiddlypub.example.com/article.html">
+    <!-- TODO：将图片地址替换为真实封面图（建议 1200×630） -->
+    <meta property="og:image" content="https://tiddlypub.example.com/images/cover.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="文章标题 - TiddlyPub">
+    <!-- TODO：将 `……` 替换为文章真实摘要 -->
+    <meta name="twitter:description" content="TiddlyPub 博客文章：关于……的分享与讨论。">
+    <!-- TODO：将图片地址替换为真实封面图 -->
+    <meta name="twitter:image" content="https://tiddlypub.example.com/images/cover.png">
+
+    <title>文章标题 - TiddlyPub</title>
+</head>
+<body>
+
+    <!-- header -->
+    <header class="tp-header">
+        <nav class="tp-nav" aria-label="主导航">
+            <ul class="tp-nav__list">
+                <li class="tp-nav__item"><a class="tp-nav__link" href="/">HOME</a></li>
+                <li class="tp-nav__item"><a class="tp-nav__link" href="/topics">TOPICS</a></li>
+                <li class="tp-nav__item"><a class="tp-nav__link" href="/rss.xml" title="RSS 订阅">RSS</a></li>
+                <li class="tp-nav__item"><a class="tp-nav__link" href="/about">ABOUT</a></li>
+            </ul>
+        </nav>
+        <button class="tp-theme-toggle" type="button" role="switch" aria-checked="false" aria-label="切换明暗主题">☀️</button>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="tp-main">
+
+        <!-- article -->
+        <article class="tp-article">
+            <h1 class="tp-article__title">文章标题</h1>
+
+            <div class="tp-article__subtitle">
+                <span class="tp-article__author">作者名</span>
+                <time class="tp-article__time tp-article__time--created" datetime="2026-11-29T10:00:00">创建于 2026-11-29</time>
+                <time class="tp-article__time tp-article__time--modified" datetime="2026-11-29T12:00:00">修改于 2026-11-29</time>
+            </div>
+
+            <ul class="tp-article__tags" aria-label="标签">
+                <li class="tp-article__tag"><a class="tp-article__tag-link" href="#">标签一</a></li>
+                <li class="tp-article__tag"><a class="tp-article__tag-link" href="#">标签二</a></li>
+                <li class="tp-article__tag"><a class="tp-article__tag-link" href="#">标签三</a></li>
+            </ul>
+
+            <div class="tp-article__body">
+                <p>这里是文章正文内容。</p>
+                <p>可以根据需要添加多个段落。</p>
+            </div>
+        </article>
+
+        <!-- 评论区 -->
+        <section class="tp-comments" aria-label="评论">
+            <h2 class="tp-comments__title">评论</h2>
+            <ul class="tp-comments__list">
+                <li class="tp-comment">
+                    <span class="tp-comment__author">评论者</span>
+                    <p class="tp-comment__content">这是一条评论。</p>
+                </li>
+            </ul>
+            <form class="tp-comment-form" action="#" method="post">
+                <label class="tp-comment-form__label" for="comment-input">发表评论</label>
+                <textarea class="tp-comment-form__input" id="comment-input" placeholder="写下你的评论..."></textarea>
+                <button class="tp-comment-form__submit" type="submit">发表评论</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- footer -->
+    <footer class="tp-footer">
+        <p>&copy; 2026 TiddlyPub</p>
+    </footer>
+
+</body>
+</html>
