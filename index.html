@@ -85,7 +85,15 @@
 
             <div class="tp-article__body">
                 <p>这里是文章正文内容。</p>
-                <p>可以根据需要添加多个段落。</p>
+
+                <h2 id="section-1">第一节</h2>
+                <p>这里是第一节的内容。</p>
+
+                <h2 id="section-2">第二节</h2>
+                <p>这里是第二节的内容。</p>
+
+                <h2 id="section-3">第三节</h2>
+                <p>这里是第三节的内容。</p>
             </div>
         </article>
 
@@ -109,6 +117,16 @@
         <aside class="tp-aside tp-aside--right"></aside>
 
     </main>
+
+    <!-- 目录索引：右侧悬浮的章节指示器（按钮显示横线，点击展开文字目录） -->
+    <nav class="tp-toc" aria-label="文章目录">
+        <button class="tp-toc__toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录">
+            <span class="tp-toc__ticks" aria-hidden="true"></span>
+        </button>
+        <div class="tp-toc__panel" id="toc-list" hidden>
+            <ol class="tp-toc__list"></ol>
+        </div>
+    </nav>
 
     <!-- footer -->
     <footer class="tp-footer">
@@ -137,6 +155,85 @@
                 applyTheme(next);
                 localStorage.setItem('theme', next);
             });
+        })();
+    </script>
+
+    <!-- 目录索引脚本：按钮内生成横线，点击展开文字目录，支持跳转与高亮 -->
+    <script>
+        (function () {
+            var toc = document.querySelector('.tp-toc');
+            if (!toc) return;
+
+            var toggle = toc.querySelector('.tp-toc__toggle');
+            var ticks = toc.querySelector('.tp-toc__ticks');
+            var panel = toc.querySelector('.tp-toc__panel');
+            var list = toc.querySelector('.tp-toc__list');
+            var headings = document.querySelectorAll('.tp-article h2');
+
+            // 正文没有 h2 时隐藏整个目录
+            if (!headings.length) {
+                toc.style.display = 'none';
+                return;
+            }
+
+            var tickEls = [];
+            var linkEls = [];
+
+            // 用 h2 生成按钮内横线 + 展开面板里的文字条目
+            for (var i = 0; i < headings.length; i++) {
+                var heading = headings[i];
+                if (!heading.id) heading.id = 'section-' + (i + 1);
+
+                var tick = document.createElement('span');
+                tick.className = 'tp-toc__tick';
+                ticks.appendChild(tick);
+                tickEls.push(tick);
+
+                var item = document.createElement('li');
+                item.className = 'tp-toc__item';
+                var link = document.createElement('a');
+                link.className = 'tp-toc__link';
+                link.href = '#' + heading.id;
+                link.textContent = heading.textContent;
+                item.appendChild(link);
+                list.appendChild(item);
+                linkEls.push(link);
+            }
+
+            // 展开 / 收起面板
+            toggle.addEventListener('click', function () {
+                var open = panel.hidden;
+                panel.hidden = !open;
+                toggle.setAttribute('aria-expanded', String(open));
+            });
+
+            // 点击面板条目：平滑滚动并收起面板
+            list.addEventListener('click', function (event) {
+                var link = event.target;
+                if (!link || link.tagName !== 'A') return;
+                event.preventDefault();
+                var target = document.getElementById(link.getAttribute('href').slice(1));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+                panel.hidden = true;
+                toggle.setAttribute('aria-expanded', 'false');
+            });
+
+            // 滚动时高亮当前章节（以视窗垂直中线为界）
+            function highlight() {
+                var current = headings[0];
+                for (var j = 0; j < headings.length; j++) {
+                    if (headings[j].getBoundingClientRect().top <= window.innerHeight / 2) {
+                        current = headings[j];
+                    }
+                }
+                for (var k = 0; k < headings.length; k++) {
+                    var active = headings[k] === current;
+                    tickEls[k].classList.toggle('is-active', active);
+                    linkEls[k].classList.toggle('is-active', active);
+                }
+            }
+            window.addEventListener('scroll', highlight);
+            highlight();
         })();
     </script>
 
