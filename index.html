@@ -218,6 +218,14 @@
                 toggle.setAttribute('aria-expanded', 'false');
             });
 
+            // 点击目录外区域时关闭面板
+            document.addEventListener('click', function (event) {
+                if (!toc.contains(event.target)) {
+                    panel.hidden = true;
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
             // 滚动时高亮当前章节（以视窗垂直中线为界）
             function highlight() {
                 var current = headings[0];
