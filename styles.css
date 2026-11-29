@@ -56,7 +56,9 @@ a { color: var(--tp-link); }
 .tp-main {
     display: grid;
     grid-template-columns: 1fr minmax(0, var(--tp-reading-width)) 1fr;
-    grid-template-areas: "left content right";
+    grid-template-areas:
+        "left content right"
+        "left comments right";
     gap: 2rem;
     align-items: start;
     padding: 2rem 1.5rem;
@@ -66,15 +68,103 @@ a { color: var(--tp-link); }
 .tp-aside--right { grid-area: right; }
 
 .tp-article { grid-area: content; }
-.tp-comments { grid-area: content; }
+.tp-comments { grid-area: comments; }
 
 @media (max-width: 60rem) {
     .tp-main {
         grid-template-columns: minmax(0, var(--tp-reading-width));
-        grid-template-areas: "content";
+        grid-template-areas:
+            "content"
+            "comments";
         justify-content: center;
     }
     .tp-aside {
+        display: none;
+    }
+}
+
+.tp-toc {
+    position: fixed;
+    right: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.tp-toc__toggle {
+    display: flex;
+    padding: .6rem .45rem;
+    background: var(--tp-bg);
+    border: 1px solid var(--tp-border);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.tp-toc__ticks {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+}
+
+.tp-toc__tick {
+    display: block;
+    width: 1.25rem;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--tp-border);
+    transition: width .2s ease, background-color .2s ease;
+}
+
+.tp-toc__tick.is-active {
+    width: 1.75rem;
+    background: var(--tp-link);
+}
+
+.tp-toc__panel {
+    position: absolute;
+    right: calc(100% + .5rem);
+    top: 50%;
+    transform: translateY(-50%);
+    min-width: 14rem;
+    max-width: 20rem;
+    padding: .5rem;
+    background: var(--tp-bg);
+    border: 1px solid var(--tp-border);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+}
+
+.tp-toc__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.tp-toc__item + .tp-toc__item { margin-top: .25rem; }
+
+.tp-toc__link {
+    display: block;
+    padding: .4rem .6rem;
+    color: var(--tp-muted);
+    text-decoration: none;
+    font-size: .875rem;
+    border-radius: 6px;
+}
+
+.tp-toc__link:hover {
+    color: var(--tp-link);
+    background: var(--tp-border);
+}
+
+.tp-toc__link.is-active {
+    color: var(--tp-link);
+    font-weight: 600;
+}
+
+.tp-article h2 { scroll-margin-top: 1rem; }
+
+@media (max-width: 60rem) {
+    .tp-toc {
         display: none;
     }
 }
